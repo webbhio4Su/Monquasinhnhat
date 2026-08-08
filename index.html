@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật 🎉</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; background-color: #0f111a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* KHUNG CHỨA GIAO DIỆN CHÍNH */
+        .container {
+            width: 90%; max-width: 500px; text-align: center; padding: 20px;
+            position: relative; transition: all 0.5s ease;
+        }
+
+        /* ĐOẠN CHỮ TÂM SỰ */
+        .text-box {
+            margin-bottom: 30px;
+        }
+        .text-line {
+            color: #ffffff; font-size: 22px; font-weight: bold;
+            opacity: 0; transform: translateY(15px);
+            transition: all 0.6s ease; margin: 15px 0;
+        }
+        .text-line.show { opacity: 1; transform: translateY(0); }
+        .highlight-candy { color: #ff9f43; font-size: 26px; }
+        .highlight-gift { color: #ff4757; font-size: 26px; }
+
+        /* PHẦN TƯƠNG TÁC (NÚT BẤM KẸO & HỘP QUÀ) */
+        .interact-box {
+            display: none; opacity: 0; flex-direction: column; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .instruction {
+            color: #a4b0be; font-size: 18px; margin-bottom: 20px;
+            animation: bounce 1.5s infinite;
+        }
+        .click-item {
+            font-size: 100px; cursor: pointer; user-select: none;
+            transition: transform 0.2s; display: inline-block;
+        }
+        .click-item:hover { transform: scale(1.15); }
+        .wiggle { animation: wiggleAnim 2s infinite ease-in-out; }
+
+        /* ĐÀN GIÁN BÒ KHẮP MÀN HÌNH */
+        .roach {
+            position: absolute; font-size: 45px; pointer-events: none;
+            z-index: 999; animation: roachWobble 0.5s infinite linear;
+            user-select: none;
+        }
+
+        /* CHỮ TROLL CUỐI CÙNG */
+        .troll-title {
+            position: fixed; top: 15%; left: 0; width: 100%;
+            color: #ff4757; font-size: 35px; font-weight: bold;
+            opacity: 0; transform: scale(0.5); transition: all 0.5s ease;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.6); text-align: center;
+            z-index: 1000; pointer-events: none;
+        }
+        .troll-title.reveal { opacity: 1; transform: scale(1); }
+        
+        /* HIỆU ỨNG RUNG LẮC TOÀN MÀN HÌNH */
+        .shake-effect { animation: screenShake 0.1s infinite; }
+
+        /* CÁC CHUYỂN ĐỘNG ANIMATION CSS */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes wiggleAnim {
+            0%, 100% { transform: rotate(0); }
+            20% { transform: rotate(-8deg); }
+            40% { transform: rotate(8deg); }
+            60% { transform: rotate(-5deg); }
+            80% { transform: rotate(5deg); }
+        }
+        @keyframes screenShake {
+            0% { transform: translate(3px, 2px) rotate(0deg); }
+            100% { transform: translate(-2px, -3px) rotate(1deg); }
+        }
+        @keyframes roachWobble {
+            0%, 100% { margin-left: 0px; }
+            50% { margin-left: 3px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        
+        <!-- BƯỚC 1: LỜI XIN LỖI ĐẦU TIÊN -->
+        <div id="step1">
+            <div class="text-box">
+                <div class="text-line" id="s1_l1">Xin lỗi bạn vì thời gian qua...</div>
+                <div class="text-line" id="s1_l2">Mình hay trêu chọc làm bạn cọc nhiều rồi 🥺</div>
+                <div class="text-line" id="s1_l3">Hôm nay sinh nhật bạn, mình hứa sẽ sửa đổi!</div>
+                <div class="text-line highlight-candy" id="s1_l4">Tặng bạn viên kẹo ngọt ngào làm hòa nè 👇</div>
+            </div>
+            <div class="interact-box" id="candyArea">
+                <div class="instruction" id="candyHint">Bấm vào viên kẹo để ăn nhaaa 🍬</div>
+                <div class="click-item" id="candyBtn" onclick="eatCandyAction()">🍬</div>
+            </div>
+        </div>
+
+        <!-- BƯỚC 2: TIẾP TỤC XIN LỖI ĐỂ TẠO LÒNG TIN -->
+        <div id="step2" style="display: none;">
+            <div class="text-box">
+                <div class="text-line" id="s2_l1">Kẹo ngon đúng không nè? Chúc mừng sinh nhật nha! 🥰</div>
+                <div class="text-line" id="s2_l2">Mà thôi, đùa tí thôi chứ hối lỗi thật lòng đó...</div>
+                <div class="text-line" id="s2_l3">Nên ngoài viên kẹo ra mình có chuẩn bị hộp quà siêu bự!</div>
+                <div class="text-line highlight-gift" id="s2_l4">Mở hộp quà bí mật ở dưới này đi 👇</div>
+            </div>
+            <div class="interact-box" id="giftArea">
+                <div class="instruction" id="giftHint">Hộp quà sinh nhật bất ngờ 🎁</div>
+                <div class="click-item wiggle" id="giftBtn" onclick="triggerRoachStorm()">🎁</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tiêu đề troll xuất hiện cuối cùng -->
+    <div class="troll-title" id="trollHeading">HAHAHA! LẠI BỊ LỪA RỒI!<br>SINH NHẬT VUI VẺ NHA! 🎂🥳</div>
+
+    <script>
+        // --- HIỆU ỨNG CHỮ CHẠY ĐỢT 1 ---
+        setTimeout(() => document.getElementById('s1_l1').classList.add('show'), 800);
+        setTimeout(() => document.getElementById('s1_l2').classList.add('show'), 2600);
+        setTimeout(() => document.getElementById('s1_l3').classList.add('show'), 4600);
+        setTimeout(() => {
+            document.getElementById('s1_l4').classList.add('show');
+            showInteractArea('candyArea');
+        }, 6400);
+
+        // --- MINI-GAME ĂN KẸO ---
+        let candyBites = 0;
+        function eatCandyAction() {
+            candyBites++;
+            const candy = document.getElementById('candyBtn');
+            const hint = document.getElementById('candyHint');
+            
+            if (candyBites === 1) {
+                candy.innerHTML = '🍪'; // Cắn miếng 1 biến thành bánh quy
+                hint.innerHTML = 'Ngon quá! Bấm miếng nữa đi... 😋';
+            } else if (candyBites === 2) {
+                candy.innerHTML = '🍫'; // Cắn miếng 2 biến thành chocolate
+                hint.innerHTML = 'Nốt miếng cuối cùng nào... 🎉';
+            } else if (candyBites === 3) {
+                candy.style.transform = 'scale(0)';
+                hint.innerHTML = 'Ngon tuyệt! Chờ quà tiếp theo nhé...';
+                
+                // Chuyển sang Đợt xin lỗi số 2 sau khi ăn xong kẹo
+                setTimeout(() => {
+                    document.getElementById('step1').style.display = 'none';
+                    document.getElementById('step2').style.display = 'block';
+                    startStep2Timeline();
+                }, 1200);
+            }
+        }
+
+        // --- HIỆU ỨNG CHỮ CHẠY ĐỢT 2 ---
+        function startStep2Timeline() {
+            setTimeout(() => document.getElementById('s2_l1').classList.add('show'), 300);
+            setTimeout(() => document.getElementById('s2_l2').classList.add('show'), 2300);
+            setTimeout(() => document.getElementById('s2_l3').classList.add('show'), 4300);
+            setTimeout(() => {
+                document.getElementById('s2_l4').classList.add('show');
+                showInteractArea('giftArea');
+            }, 600);
+        }
+
+        // --- CÚ CHỐT: BÃO GIÁN BÒ LOẰNG NGOẰNG ---
+        function triggerRoachStorm() {
+            const gift = document.getElementById('giftBtn');
+            const hint = document.getElementById('giftHint');
+            const heading = document.getElementById('trollHeading');
+
+            gift.innerHTML = '📦'; // Đổi thành hộp mở rỗng
+            gift.style.animation = 'none';
+            gift.style.pointerEvents = 'none'; // Khóa nút
+            if(hint) hint.style.display = 'none';
+
+            // Kích hoạt rung màn hình và hiện chữ chúc mừng troll
+            document.body.classList.add('shake-effect');
+            heading.classList.add('reveal');
+
+            // Thả 45 con gián bò ngẫu nhiên khắp toàn bộ màn hình trình duyệt
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    const roachItem = document.createElement('div');
+                    roachItem.className = 'roach';
+                    roachItem.innerHTML = '🪳';
+                    
+                    // Vị trí xuất hiện ngẫu nhiên toàn màn hình
+                    roachItem.style.left = Math.random() * 92 + '%';
+                    roachItem.style.top = Math.random() * 92 + '%';
+                    
+                    // Xoay hướng ngẫu nhiên cho chân thực
+                    roachItem.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    
+                    document.body.appendChild(roachItem);
+                }, i * 25); // Xuất hiện dồn dập
+            }
+
+            // Tự động dừng hiệu ứng rung lắc sau 3 giây
+            setTimeout(() => {
+                document.body.classList.remove('shake-effect');
+            }, 3000);
+        }
+
+        // Hàm tiện ích hiển thị mượt mà vùng tương tác kẹo/hộp quà
+        function showInteractArea(areaId) {
+            const area = document.getElementById(areaId);
+            area.style.display = 'flex';
+            setTimeout(() => area.style.opacity = '1', 50);
+        }
+    </script>
+</body>
+</html>
